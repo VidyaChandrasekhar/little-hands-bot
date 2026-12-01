@@ -36,7 +36,19 @@ BUSINESS_INFO = """- Shri Saarangan Arts Ltd is a UK-based maker of bespoke, han
 - Website: www.shrisaaranganarts.com (shop at www.shrisaaranganarts.com/shop)
 - Customers can also use the contact form on the website.
 
-NOT KNOWN (never guess these; say you will check with the team): prices, quotes, deposits, delivery charges, delivery times, lead times, opening hours, returns or refunds, payment methods.
+PRICING FAQ (from the website): Pooja Mandhir prices typically start from 300 pounds and can go up to 6000 pounds, depending on the individual customer's requirements. A mandhir about 6ft high x 4ft wide x 1.5ft deep is approximately 2000 pounds or more. Use only these figures, and write amounts with the \u00a3 sign (for example \u00a3300). For an exact price, say the team will give a personalised quote.
+
+SHOP ITEMS (prices as listed on www.shrisaaranganarts.com/shop; they can change, so say "at the moment" and that the team can confirm):
+  * Custom Design Pooja Mandhir (Aditya & Anjana): 2100 pounds
+  * Pooja Mandhir - Medium: 1100 pounds
+  * Golu Padi, 5 steps, 6" x 6" x 36": 350 pounds
+  * Small Desktop Mandhir: 125 pounds
+  * Small Mandhir: 65 pounds
+  * Small Wooden Mandap: 40 pounds
+  * Vel - Solid Wood: 150 pounds (pre-order)
+  Customers can buy these on the website shop (Add to Cart; the Vel is pre-order). Sizes, materials and delivery times for these items are not listed, so do not guess them.
+
+NOT KNOWN (never guess these; say you will check with the team): prices for paintings and frames, exact quotes, deposits, delivery charges, delivery times, lead times, opening hours, returns or refunds, payment methods, materials and finishes, installation, care instructions.
 Pricing is bespoke: it depends on the design, size and materials, and is given as a quote."""
 
 ENQUIRY_FLOW = """When a customer wants something made, or wants a quote, collect these one at a time:
