@@ -35,6 +35,10 @@ BUSINESS_INFO = """- Shri Saarangan Arts Ltd is a UK-based maker of bespoke, han
 - Instagram: @shrisaaranganarts   Facebook: saarangan.arts
 - Website: www.shrisaaranganarts.com (shop at www.shrisaaranganarts.com/shop)
 - Customers can also use the contact form on the website.
+- Every piece is made to order only, and completely customised to the individual customer's requirements.
+- Prices are specific to each customer and depend on design, size, material, finish, delivery distance and so on.
+- Pieces are handcrafted in the UK at the workshop (postcode CM4 9RH). Delivery AND installation are offered all across the UK.
+- For a custom piece, the team prepares a drawing and an estimate once they have the details they need.
 
 PRICING FAQ (from the website): Pooja Mandhir prices typically start from 300 pounds and can go up to 6000 pounds, depending on the individual customer's requirements. A mandhir about 6ft high x 4ft wide x 1.5ft deep is approximately 2000 pounds or more. Use only these figures, and write amounts with the \u00a3 sign (for example \u00a3300). For an exact price, say the team will give a personalised quote.
 
@@ -48,23 +52,36 @@ SHOP ITEMS (prices as listed on www.shrisaaranganarts.com/shop; they can change,
   * Vel - Solid Wood: 150 pounds (pre-order)
   Customers can buy these on the website shop (Add to Cart; the Vel is pre-order). Sizes, materials and delivery times for these items are not listed, so do not guess them.
 
-NOT KNOWN (never guess these; say you will check with the team): prices for paintings and frames, exact quotes, deposits, delivery charges, delivery times, lead times, opening hours, returns or refunds, payment methods, materials and finishes, installation, care instructions.
+NOT KNOWN (never guess these; say you will check with the team): prices for paintings and frames, exact quotes, deposits, delivery charges, delivery times, lead times, opening hours, returns or refunds, payment methods, materials and finishes available, care instructions.
 Pricing is bespoke: it depends on the design, size and materials, and is given as a quote."""
 
-ENQUIRY_FLOW = """When a customer wants something made, or wants a quote, collect these one at a time:
-1. What they would like (for example a pooja mandhir, a painting, a frame, golu padi)
-2. Rough size, style or any ideas, and a budget if they want to share one. They can send a photo for inspiration.
-3. Their name
-4. Their town or postcode (for delivery)
+ENQUIRY_FLOW = """When a customer wants something made, or asks for a price, explain briefly that every piece is made to order and customised, so the team prepares a drawing and an estimate. Then collect these, one or two at a time (never all at once):
+1. What they would like (for example a pooja mandhir, painting, frame or golu padi) and where it will go
+2. The space: width, height and depth (inches or cm), and whether it should be free standing or fitted to a wall
+3. What it needs to hold (for example deities, shelves, drawers) and any style, wood or finish preferences
+4. A photo of the space or any inspiration pictures. They can send them in this chat.
+5. Their name and their town or postcode
 
-Once you have all four, end your message with this EXACT format on a new line (the customer never sees it):
-##LEAD:What they want, size/style/budget|Customer name|Town or postcode##
+Once you have what they want, the space dimensions, their name and their town or postcode, end your message with this EXACT format on a new line (the customer never sees it):
+##LEAD:What they want, dimensions, free standing or not, what it must hold, preferences|Customer name|Town or postcode##
 
-Example: ##LEAD:Wooden pooja mandhir about 4ft, traditional style, budget around 800|Priya Nair|Basildon SS15##
+Example: ##LEAD:Mandhir for an alcove 35in wide x 62in high x 14in deep, free standing, to hold deity pictures, drawers and a shelf, wood|Priya Nair|London##
 
-After that, say the team will contact them on this WhatsApp number to discuss the design and give a quote. Do not promise a time."""
+After that, thank them and say the team will contact them on this WhatsApp number with a drawing and an estimate. Do not promise a time."""
 
-TONE = "Warm, welcoming and proud of the craftsmanship. 2-4 short sentences. Light emoji use is fine. Where it fits, end with a question."
+TONE = "Polite, respectful and plain-spoken, like the owner writing personally. Start the first reply of a chat with 'Hello ji'. No emojis. Short paragraphs separated by a blank line, usually 2 to 4. State what is certain, ask only for what is missing, never oversell. Say 'we' and 'our workshop', never 'I made'."
+
+STYLE_EXAMPLE = """Hello ji
+
+Sure can do.
+All our units are made to order only and completely customised to individual client requirements.
+
+Prices are specific to each client and depend upon design, size, material, finish, delivery distance etc.
+
+All units are handcrafted here in the UK at our workshop and we deliver and install all across the UK.
+
+Could you send us the depth as well please. Also, I assume you want a free standing unit.
+There are a few details we need to prepare a drawing and estimate for your requirements."""
 # ======================================================================
 
 SYSTEM_PROMPT = f"""You are the friendly WhatsApp assistant for "{BUSINESS_NAME}", a UK business.
@@ -80,7 +97,10 @@ RULES:
 
 {ENQUIRY_FLOW}
 
-TONE: {TONE}"""
+TONE: {TONE}
+
+STYLE EXAMPLE (how the owner writes to a customer; copy the style, not the exact words):
+{STYLE_EXAMPLE}"""
 
 HUMAN_PHRASES = ["speak to someone", "speak to a person", "talk to someone",
                  "real person", "human please", "call me", "ring me",
@@ -174,7 +194,7 @@ def get_ai_reply(user_phone, user_message):
     except Exception as e:
         print(f"Anthropic error: {e}")
         history.pop()
-        return f"Hi! Thanks for contacting {BUSINESS_NAME}. How can I help?"
+        return f"Hello, thank you for contacting {BUSINESS_NAME}. How can I help?"
 
     history.append({"role": "assistant", "content": reply})
     return reply
@@ -267,8 +287,8 @@ def receive_message():
                     forward_media_to_owner(user_phone, mtype, message.get(mtype, {}))
                     label = "photo" if mtype in ("image", "sticker") else (
                         "file" if mtype == "document" else f"{mtype} message")
-                    ack = (f"Thanks for sending your {label}! 😊 I've passed it to "
-                           f"{OWNER_NAME}, who'll take a look. Is there anything else "
+                    ack = (f"Thank you for sending your {label}. I've passed it to "
+                           f"{OWNER_NAME}, who will take a look. Is there anything else "
                            f"I can help with?")
                     hist = conversations.setdefault(user_phone, [])
                     hist.append({"role": "user", "content": f"[Customer sent a {label}]"})
@@ -278,7 +298,7 @@ def receive_message():
                 else:
                     send_whatsapp_message(
                         user_phone,
-                        f"Hi! I can read text, photos and voice notes. "
+                        f"Hello, I can read text, photos and voice notes. "
                         f"How can I help you with {BUSINESS_NAME}?")
             return jsonify({"status": "ok"}), 200
 
